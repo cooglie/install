@@ -2,6 +2,11 @@
 
 Kleine macOS-Terminalbefehle für pip.
 
+```bash
+curl -fsSL https://raw.githubusercontent.com/cooglie/install/main/install.sh | bash
+source ~/.zshrc
+```
+
 Nach der Installation kannst du schreiben:
 
 ```bash
