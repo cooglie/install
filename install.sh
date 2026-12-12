@@ -1,13 +1,13 @@
 #!/bin/sh
 set -eu
 
-python3 - <<'PY'
+python3 - <<'PY_INSTALLER'
 from pathlib import Path
 
 start = "# >>> cooglie-install command >>>"
 end = "# <<< cooglie-install command <<<"
 
-block = r"""# >>> cooglie-install command >>>
+block = """# >>> cooglie-install command >>>
 install() {
   python3 -m pip install "$@"
 }
@@ -19,23 +19,7 @@ run() {
 }
 uninstall() {
   if [ "${1:-}" = "install" ]; then
-    python3 -c 'from pathlib import Path
-start = "# >>> cooglie-install command >>>"
-end = "# <<< cooglie-install command <<<"
-for name in (".zshrc", ".bashrc"):
-    p = Path.home() / name
-    if not p.exists():
-        continue
-    s = p.read_text()
-    if start not in s:
-        continue
-    before, rest = s.split(start, 1)
-    if end not in rest:
-        print(f"Fehler: Abschluss-Markierung fehlt in {p}; Datei bleibt unverändert.")
-        continue
-    _, after = rest.split(end, 1)
-    p.write_text(before.rstrip("\n") + ("\n" if before and after.lstrip("\n") else "") + after.lstrip("\n"))
-    print(f"Entfernt: {p}")'
+    curl -fsSL "https://raw.githubusercontent.com/cooglie/install/main/uninstall.sh" | sh
     unset -f install show run uninstall 2>/dev/null || true
     echo "Die install-Kürzel wurden entfernt. Öffne ein neues Terminal."
   else
@@ -57,13 +41,11 @@ for name in (".zshrc", ".bashrc"):
         new = before + block + after
         print(f"Aktualisiert in {path}")
     else:
-        new = old.rstrip("\n") + ("\n\n" if old else "") + block + "\n"
+        new = old.rstrip("\\n") + ("\\n\\n" if old else "") + block + "\\n"
         print(f"Installiert in {path}")
     path.write_text(new)
-PY
+PY_INSTALLER
 
 echo
-echo "Fertig. Öffne ein neues Terminal oder lade die Konfiguration:"
-echo "  source ~/.zshrc"
-echo
+echo "Fertig. Lade die Konfiguration mit: source ~/.zshrc"
 echo "Beispiele: install flask | show flask | run flask | uninstall flask | uninstall install"
