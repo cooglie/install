@@ -1,12 +1,14 @@
 # install
 
-Ein kleiner macOS-Terminalbefehl für pip.
+Kleine macOS-Terminalbefehle für pip.
 
 Nach der Installation kannst du schreiben:
 
 ```bash
 install flask
 install requests numpy
+show flask
+show requests
 ```
 
 Das entspricht:
@@ -14,6 +16,8 @@ Das entspricht:
 ```bash
 python3 -m pip install flask
 python3 -m pip install requests numpy
+python3 -m pip show flask
+python3 -m pip show requests
 ```
 
 ## Installation
@@ -31,4 +35,4 @@ Danach ein neues Terminal öffnen oder `source ~/.zshrc` ausführen.
 - Python 3
 - pip (bei Bedarf vorher: `python3 -m ensurepip --upgrade`)
 
-Das Skript ergänzt die Shell-Konfiguration idempotent; ein erneuter Aufruf erzeugt keinen doppelten Eintrag.
+Das Skript ergänzt die Shell-Konfiguration idempotent und aktualisiert auch einen bereits vorhandenen Installationsblock.
