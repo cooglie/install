@@ -50,7 +50,7 @@ def main():
                 raise ValueError("Markierungen fehlen oder sind mehrfach vorhanden; Datei bleibt unverändert.")
             before, rest = old.split(START, 1)
             _, after = rest.split(END, 1)
-            new = before.rstrip("\n") + ("\n" if before and after.lstrip("\n") else "") + after.lstrip("\n")
+            new = before.rstrip("\n") + ("\n" if before else "") + after.lstrip("\n")
             backup = path.with_name(path.name + ".cooglie-backup-" + STAMP)
             shutil.copy2(path, backup)
             atomic_write(path, new, stat.S_IMODE(path.stat().st_mode))
