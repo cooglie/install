@@ -1,25 +1,43 @@
 # cooglie/install
 
-Kleine, kollisionsarme Terminal-Kürzel für Python und pip. Version **1.0.0**. Die Befehle verwenden bewusst das Präfix py, damit Systemprogramme und vorhandene Shell-Funktionen wie install nicht überschrieben werden.
+Kleine, kollisionsarme Terminal-Kürzel für **Python und pip**. Aktuelle Version: **1.0.0**.
+
+Alle Befehle beginnen bewusst mit `py`. So werden keine allgemeinen Systembefehle oder vorhandenen Shell-Funktionen wie `install`, `show` oder `run` überschrieben.
+
+## Voraussetzungen
+
+- Python **3.8 oder neuer**
+- `pip` für Paketinstallationen
+- macOS oder Linux
+- Unterstützte Shell: Zsh, Bash oder Fish
 
 ## Installation
 
-Die Anleitung lädt beide benötigten Dateien aus einem **fest gepinnten Git-Commit** herunter. Dadurch ändert sich der installierte Stand nicht unbemerkt, wenn main später aktualisiert wird. Du kannst die Skripte vor der Ausführung öffnen und prüfen.
+Die folgenden Schritte laden die beiden benötigten Dateien aus einem fest gepinnten Commit. Damit wird nicht versehentlich ein anderer Stand installiert, wenn sich der Hauptbranch später ändert.
 
 ~~~bash
 mkdir -p /tmp/cooglie-install
 cd /tmp/cooglie-install
 
 curl -fL https://raw.githubusercontent.com/cooglie/install/e1b9795ac75ce53a77b0f95a7ff5491c7ed1300d/install.sh -o install.sh
-curl -fL https://raw.githubusercontent.com/cooglie/install/4148cd05491123de1f96edd84d330bd1a7a/remove.py -o remove.py
-
-less install.sh
-less remove.py
-
-sh -n install.sh && sh install.sh
+curl -fL https://raw.githubusercontent.com/cooglie/install/e1b9795ac75ce53a77b0f95a7ff5491c7ed1300d/remove.py -o remove.py
 ~~~
 
-Danach die von der Installation ausgegebene source-Zeile ausführen. Für macOS mit Zsh ist das normalerweise:
+Skripte vor der Ausführung prüfen:
+
+~~~bash
+less install.sh
+less remove.py
+sh -n install.sh
+~~~
+
+Wenn die Prüfung keine Fehlermeldung ausgibt, installieren:
+
+~~~bash
+sh install.sh
+~~~
+
+Anschließend die vom Installer ausgegebene `source`-Zeile ausführen. Für macOS mit Zsh ist das normalerweise:
 
 ~~~bash
 source ~/.zshrc
@@ -27,56 +45,84 @@ source ~/.zshrc
 
 ## Befehle
 
-| Befehl | Wirkung |
+| Befehl | Funktion |
 |---|---|
-| pyinstall flask | Installiert Flask über python3 -m pip install flask. |
-| pyshow flask | Zeigt Paketinformationen über python3 -m pip show flask. |
-| pyrun flask --help | Startet ein Python-Modul über python3 -m und reicht Argumente weiter. |
-| pyuninstall flask | Deinstalliert Flask über pip. |
-| pyremove | Entfernt die Shell-Kürzel aus der Konfiguration. |
+| `pyinstall flask` | Installiert Flask mit `python3 -m pip install flask`. |
+| `pyshow flask` | Zeigt die Paketinformationen mit `python3 -m pip show flask`. |
+| `pyrun flask --help` | Startet das Modul mit `python3 -m flask --help`. |
+| `pyuninstall flask` | Deinstalliert Flask mit pip. |
+| `pyremove` | Entfernt die Kürzel aus der Shell-Konfiguration. |
 
-pyrun führt Python-Module aus, keine beliebigen Terminal-Befehle. Die Kürzel verwenden das aktive python3; in einer aktivierten virtuellen Umgebung also deren Python-Umgebung.
+Du musst bei `pyrun` **kein `-m`** eingeben. Der Befehl ergänzt es automatisch und reicht alle weiteren Argumente an Python weiter.
 
-## Unterstützte Shells und Systeme
+`pyrun` startet ausschließlich Python-Module. Es ist kein allgemeiner Ersatz für Terminal-Befehle.
 
-- macOS und Linux
-- Zsh: ~/.zshrc
-- Bash: macOS ~/.bash_profile, Linux ~/.bashrc
-- Fish: ~/.config/fish/conf.d/cooglie-install.fish
+Die Kürzel verwenden das gerade über `python3` erreichbare Python. In einer aktivierten virtuellen Umgebung wird daher deren Python-Umgebung verwendet.
 
-Die Installationsroutine erkennt die Login-Shell über die Umgebungsvariable SHELL. Wenn diese nicht auf die verwendete Shell zeigt, muss sie vor dem Start korrekt gesetzt werden. Andere Shells und Windows werden derzeit nicht unterstützt.
+## Unterstützte Shells
 
-## Sicherheit und Änderungen
+| Shell | Konfigurationsdatei |
+|---|---|
+| Zsh | `~/.zshrc` |
+| Bash auf macOS | `~/.bash_profile` |
+| Bash auf Linux | `~/.bashrc` |
+| Fish | `~/.config/fish/conf.d/cooglie-install.fish` |
 
-- Vorhandene Konfigurationsdateien werden vor jeder Änderung mit Zeitstempel gesichert.
-- Änderungen werden zuerst in temporäre Dateien geschrieben und anschließend mit atomarem Ersetzen übernommen.
-- Die Installation prüft Python 3.8+, Shell-Auswahl, Schreibrechte und die Integrität der Markierungen.
-- Nur der markierte cooglie-Block wird ersetzt oder entfernt; andere Konfiguration bleibt erhalten.
-- pyremove nutzt eine lokal installierte Python-Hilfsdatei. Zum Entfernen ist daher keine erneute Internetverbindung erforderlich.
-- Die Installationsdateien werden aus einem unveränderlichen Commit geladen. Prüfe den Skriptinhalt vor dem Ausführen, wenn du ihn selbst kontrollieren möchtest.
+Der Installer erkennt die Login-Shell anhand der Umgebungsvariable `SHELL`. Diese muss auf die verwendete Login-Shell zeigen. Windows und andere Shells werden derzeit nicht unterstützt.
 
 ## Aktualisieren
 
-Lade die Dateien aus dem gewünschten geprüften Commit herunter und führe sh install.sh erneut aus. Die vorhandenen Kürzel werden aktualisiert, nicht dupliziert. Vorher wird erneut ein Backup erstellt.
+Lade die beiden Dateien aus dem gewünschten geprüften Commit erneut herunter und führe anschließend `sh install.sh` aus. Ein bereits vorhandener cooglie-Block wird aktualisiert statt ein zweites Mal angelegt. Vorhandene Konfigurationen werden vorher gesichert.
 
-## pip fehlt?
+## Entfernen
+
+Führe im Terminal aus:
+
+~~~bash
+pyremove
+~~~
+
+Der Befehl entfernt nur den markierten cooglie-Block aus der erkannten Shell-Konfiguration und erstellt vorher ein Backup. Die Hilfsdatei liegt lokal unter `~/.local/share/cooglie-install/remove.py`; zum Entfernen ist keine Internetverbindung erforderlich. Öffne danach ein neues Terminal.
+
+## Wenn pip fehlt
+
+Versuche zunächst:
 
 ~~~bash
 python3 -m ensurepip --upgrade
 ~~~
 
-## Entwicklung und Tests
+Falls das nicht funktioniert, prüfe die Python-Installation. Der Installer installiert Python oder pip nicht selbst.
 
-Die automatisierten Tests prüfen Installation, Aktualisierung, Backup und Entfernung. GitHub Actions führt sie auf Ubuntu und macOS aus.
+## Sicherheit und Verhalten
+
+- Vorhandene Shell-Konfigurationen werden vor Änderungen mit Zeitstempel gesichert.
+- Änderungen werden zunächst in temporäre Dateien geschrieben und anschließend atomar ersetzt.
+- Der Installer prüft Python-Version, Shell-Auswahl, Schreibrechte und die Markierungen des verwalteten Blocks.
+- Nur der markierte cooglie-Block wird ersetzt oder entfernt; andere Konfiguration bleibt erhalten.
+- Die Deinstallationshilfe wird lokal gespeichert und funktioniert offline.
+- Prüfe die Skripte vor der Ausführung, wenn du den Inhalt selbst kontrollieren möchtest.
+
+## Tests (lokal)
+
+Die Tests können lokal ausgeführt werden. Dafür ist keine GitHub-Build- oder Release-Funktion erforderlich.
 
 ~~~bash
 sh -n install.sh
-python3 -m py_compile remove.py tests/test_installer.py
+python3 -m py_compile install.sh remove.py tests/test_installer.py
 python3 -m unittest discover -s tests -v
+~~~
+
+Hinweis: `py_compile install.sh` ist für eine Shell-Datei nicht geeignet. Für die Python-Dateien verwende stattdessen:
+
+~~~bash
+python3 -m py_compile remove.py tests/test_installer.py
 ~~~
 
 ## Projektdateien
 
 - [Changelog](CHANGELOG.md)
 - [MIT-Lizenz](LICENSE)
-- Version: 1.0.0
+- [Installer](install.sh)
+- [Deinstallationshilfe](remove.py)
+- Version: **1.0.0**
