@@ -18,7 +18,7 @@ for name in (".zshrc", ".bashrc"):
     if end not in rest:
         raise SystemExit(f"Fehler: Abschluss-Markierung fehlt in {path}; Datei bleibt unverändert.")
     _, after = rest.split(end, 1)
-    new = before.rstrip("\\n") + ("\\n" if before and after.lstrip("\\n") else "") + after.lstrip("\\n")
+    new = before.rstrip("\n") + ("\n" if before and after.lstrip("\n") else "") + after.lstrip("\n")
     path.write_text(new)
     print(f"Entfernt: {path}")
 PY_REMOVE
