@@ -1,13 +1,37 @@
 #!/bin/sh
 set -eu
 
-python3 - "$HOME/.zshrc" "$HOME/.bashrc" <<'PY'
-import pathlib
-import sys
+MARKER="# >>> cooglie-install command >>>"
+BLOCK='
+# >>> cooglie-install command >>>
+install() {
+  python3 -m pip install "$@"
+}
+show() {
+  python3 -m pip show "$@"
+}
+run() {
+  python3 -m "$@"
+}
+uninstall() {
+  python3 -m pip uninstall "$@"
+}
+# <<< cooglie-install command <<<
+'
 
+add_to_file() {
+  file="$1"
+  touch "$file"
+  if ! grep -Fq "$MARKER" "$file"; then
+    printf '%s\n' "$BLOCK" >> "$file"
+    echo "Installiert in $file"
+  else
+    python3 - "$file" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+s = p.read_text()
 start = "# >>> cooglie-install command >>>"
 end = "# <<< cooglie-install command <<<"
-
 block = """# >>> cooglie-install command >>>
 install() {
   python3 -m pip install "$@"
@@ -19,35 +43,24 @@ run() {
   python3 -m "$@"
 }
 uninstall() {
-  for file in "$HOME/.zshrc" "$HOME/.bashrc"; do
-    [ -f "$file" ] || continue
-    sed '/^# >>> cooglie-install command >>>$/,/^# <<< cooglie-install command <<<$/{d;}' "$file" > "$file.tmp" && mv "$file.tmp" "$file"
-  done
-  unset -f install show run uninstall 2>/dev/null || true
-  echo "cooglie/install wurde entfernt. Starte das Terminal neu."
+  python3 -m pip uninstall "$@"
 }
 # <<< cooglie-install command <<<"""
-
-for name in dict.fromkeys(sys.argv[1:]):
-    path = pathlib.Path(name)
-    old = path.read_text() if path.exists() else ""
-    if start in old and end in old:
-        before, rest = old.split(start, 1)
-        _, after = rest.split(end, 1)
-        new = before + block + after
-        action = "Aktualisiert"
-    else:
-        new = old.rstrip() + "\n\n" + block + "\n"
-        action = "Installiert"
-    if new != old:
-        path.write_text(new)
-        print(f"{action} in {path}")
-    else:
-        print(f"Bereits aktuell: {path}")
+before, rest = s.split(start, 1)
+_, after = rest.split(end, 1)
+p.write_text(before + block + after)
 PY
+    echo "Aktualisiert in $file"
+  fi
+}
+
+add_to_file "$HOME/.zshrc"
+if [ -n "${BASH_VERSION:-}" ] || [ -f "$HOME/.bashrc" ]; then
+  add_to_file "$HOME/.bashrc"
+fi
 
 echo
-echo "Fertig. Lade die Konfiguration neu:"
+echo "Fertig. Öffne ein neues Terminal oder lade die Konfiguration:"
 echo "  source ~/.zshrc"
 echo
-echo "Beispiele: install flask | show flask | run flask | uninstall"
+echo "Beispiele: install flask | show flask | run flask | uninstall flask"
