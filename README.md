@@ -1,62 +1,82 @@
-# install
+# cooglie/install
 
-Kleine Terminal-Kürzel für Python und pip. Das Projekt ersetzt wiederholte Eingaben wie `python3 -m pip install` durch kurze Befehle.
+Kleine, kollisionsarme Terminal-Kürzel für Python und pip. Version **1.0.0**. Die Befehle verwenden bewusst das Präfix py, damit Systemprogramme und vorhandene Shell-Funktionen wie install nicht überschrieben werden.
 
 ## Installation
 
-Skript zuerst herunterladen, Syntax prüfen und danach ausführen:
+Die Anleitung lädt beide benötigten Dateien aus einem **fest gepinnten Git-Commit** herunter. Dadurch ändert sich der installierte Stand nicht unbemerkt, wenn main später aktualisiert wird. Du kannst die Skripte vor der Ausführung öffnen und prüfen.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/cooglie/install/main/install.sh -o /tmp/cooglie-install.sh
-sh -n /tmp/cooglie-install.sh && sh /tmp/cooglie-install.sh
+~~~bash
+mkdir -p /tmp/cooglie-install
+cd /tmp/cooglie-install
+
+curl -fL https://raw.githubusercontent.com/cooglie/install/4148cd05491123de1f96edd84d330bd1a7a8bc7a/install.sh -o install.sh
+curl -fL https://raw.githubusercontent.com/cooglie/install/4148cd05491123de1f96edd84d330bd1a7a/remove.py -o remove.py
+
+less install.sh
+less remove.py
+
+sh -n install.sh && sh install.sh
+~~~
+
+Danach die von der Installation ausgegebene source-Zeile ausführen. Für macOS mit Zsh ist das normalerweise:
+
+~~~bash
 source ~/.zshrc
-```
-
-Das Skript richtet die Kürzel für Zsh (macOS-Standard) und – falls vorhanden – Bash ein. Vor Änderungen an vorhandenen Konfigurationsdateien wird automatisch eine Sicherungskopie mit Zeitstempel erstellt.
+~~~
 
 ## Befehle
 
-```bash
-install flask
-show flask
-run flask
-uninstall flask
-uninstall install
-```
-
 | Befehl | Wirkung |
 |---|---|
-| `install flask` | Installiert Flask mit `python3 -m pip install flask`. |
-| `show flask` | Zeigt Paketinformationen mit `python3 -m pip show flask`. |
-| `run flask` | Startet das Modul mit `python3 -m flask`. Weitere Argumente werden weitergegeben, z. B. `run flask --help`. |
-| `uninstall flask` | Entfernt Flask mit `python3 -m pip uninstall flask`. |
-| `uninstall install` | Entfernt die vier Kürzel aus der Shell-Konfiguration. Python-Pakete bleiben installiert. |
+| pyinstall flask | Installiert Flask über python3 -m pip install flask. |
+| pyshow flask | Zeigt Paketinformationen über python3 -m pip show flask. |
+| pyrun flask --help | Startet ein Python-Modul über python3 -m und reicht Argumente weiter. |
+| pyuninstall flask | Deinstalliert Flask über pip. |
+| pyremove | Entfernt die Shell-Kürzel aus der Konfiguration. |
 
-**Wichtig:** `run` führt Python-Module über `python3 -m` aus – keine beliebigen Terminal-Befehle.
+pyrun führt Python-Module aus, keine beliebigen Terminal-Befehle. Die Kürzel verwenden das aktive python3; in einer aktivierten virtuellen Umgebung also deren Python-Umgebung.
+
+## Unterstützte Shells und Systeme
+
+- macOS und Linux
+- Zsh: ~/.zshrc
+- Bash: macOS ~/.bash_profile, Linux ~/.bashrc
+- Fish: ~/.config/fish/conf.d/cooglie-install.fish
+
+Die Installationsroutine erkennt die Login-Shell über die Umgebungsvariable SHELL. Wenn diese nicht auf die verwendete Shell zeigt, muss sie vor dem Start korrekt gesetzt werden. Andere Shells und Windows werden derzeit nicht unterstützt.
+
+## Sicherheit und Änderungen
+
+- Vorhandene Konfigurationsdateien werden vor jeder Änderung mit Zeitstempel gesichert.
+- Änderungen werden zuerst in temporäre Dateien geschrieben und anschließend mit atomarem Ersetzen übernommen.
+- Die Installation prüft Python 3.8+, Shell-Auswahl, Schreibrechte und die Integrität der Markierungen.
+- Nur der markierte cooglie-Block wird ersetzt oder entfernt; andere Konfiguration bleibt erhalten.
+- pyremove nutzt eine lokal installierte Python-Hilfsdatei. Zum Entfernen ist daher keine erneute Internetverbindung erforderlich.
+- Die Installationsdateien werden aus einem unveränderlichen Commit geladen. Prüfe den Skriptinhalt vor dem Ausführen, wenn du ihn selbst kontrollieren möchtest.
 
 ## Aktualisieren
 
-Führe den Installationsabschnitt erneut aus. Der markierte Konfigurationsblock wird ersetzt und nicht mehrfach angehängt. Vorhandene Shell-Konfigurationen werden vorher gesichert.
+Lade die Dateien aus dem gewünschten geprüften Commit herunter und führe sh install.sh erneut aus. Die vorhandenen Kürzel werden aktualisiert, nicht dupliziert. Vorher wird erneut ein Backup erstellt.
 
-## Deinstallation
+## pip fehlt?
 
-`uninstall install` lädt das Deinstallationsskript aus diesem GitHub-Repository herunter und entfernt ausschließlich den markierten Kürzel-Block aus `.zshrc` und `.bashrc`. Dafür ist eine Internetverbindung erforderlich.
-
-## Voraussetzungen
-
-- Python 3
-- pip
-- macOS oder eine andere Unix-Shell mit Zsh oder Bash
-- Für Installation und Deinstallation: Internetverbindung
-
-Falls pip fehlt, kannst du versuchen:
-
-```bash
+~~~bash
 python3 -m ensurepip --upgrade
-```
+~~~
 
-## Hinweise
+## Entwicklung und Tests
 
-- Die Befehle heißen bewusst `install`, `show`, `run` und `uninstall`. Gleichnamige Shell-Befehle oder Funktionen können dadurch überschrieben werden.
-- Die Kürzel verwenden das aktive `python3`. In einer aktivierten virtuellen Umgebung verwenden sie daher deren Python-Umgebung.
-- Das Skript verändert nur den eigenen, durch Markierungen begrenzten Abschnitt der Shell-Konfiguration.
+Die automatisierten Tests prüfen Installation, Aktualisierung, Backup und Entfernung. GitHub Actions führt sie auf Ubuntu und macOS aus.
+
+~~~bash
+sh -n install.sh
+python3 -m py_compile remove.py tests/test_installer.py
+python3 -m unittest discover -s tests -v
+~~~
+
+## Projektdateien
+
+- [Changelog](CHANGELOG.md)
+- [MIT-Lizenz](LICENSE)
+- Version: 1.0.0
