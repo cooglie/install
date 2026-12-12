@@ -10,6 +10,9 @@ install() {
 show() {
   python3 -m pip show "$@"
 }
+run() {
+  python3 -m "$@"
+}
 # <<< cooglie-install command <<<
 '
 
@@ -19,19 +22,18 @@ add_to_file() {
   if ! grep -Fq "$MARKER" "$file"; then
     printf '%s\n' "$BLOCK" >> "$file"
     echo "Installiert in $file"
-  elif ! grep -Fq 'python3 -m pip show' "$file"; then
-    # Ergänzt die show-Funktion in einem bereits vorhandenen Installationsblock.
+  elif ! grep -Fq 'python3 -m "$@"' "$file"; then
     python3 - "$file" <<'PY'
 import pathlib, sys
 p = pathlib.Path(sys.argv[1])
 s = p.read_text()
-needle = '  python3 -m pip install "$@"\n}'
-replacement = needle + '\nshow() {\n  python3 -m pip show "$@"\n}'
+needle = 'show() {\n  python3 -m pip show "$@"\n}'
+replacement = needle + '\nrun() {\n  python3 -m "$@"\n}'
 if needle not in s:
     raise SystemExit("Installationsblock nicht erkannt: " + str(p))
 p.write_text(s.replace(needle, replacement, 1))
 PY
-    echo "show-Befehl ergänzt in $file"
+    echo "run-Befehl ergänzt in $file"
   else
     echo "Bereits vollständig vorhanden in $file"
   fi
@@ -46,4 +48,4 @@ echo
 echo "Fertig. Öffne ein neues Terminal oder lade die Konfiguration:"
 echo "  source ~/.zshrc"
 echo
-echo "Beispiele: install flask | show flask"
+echo "Beispiele: install flask | show flask | run thonny"
