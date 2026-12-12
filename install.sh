@@ -48,4 +48,4 @@ echo
 echo "Fertig. Öffne ein neues Terminal oder lade die Konfiguration:"
 echo "  source ~/.zshrc"
 echo
-echo "Beispiele: install flask | show flask | run thonny"
+echo "Beispiele: install flask | show flask | run flask"
