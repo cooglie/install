@@ -10,7 +10,7 @@ Die Anleitung lädt beide benötigten Dateien aus einem **fest gepinnten Git-Com
 mkdir -p /tmp/cooglie-install
 cd /tmp/cooglie-install
 
-curl -fL https://raw.githubusercontent.com/cooglie/install/4148cd05491123de1f96edd84d330bd1a7a8bc7a/install.sh -o install.sh
+curl -fL https://raw.githubusercontent.com/cooglie/install/e1b9795ac75ce53a77b0f95a7ff5491c7ed1300d/install.sh -o install.sh
 curl -fL https://raw.githubusercontent.com/cooglie/install/4148cd05491123de1f96edd84d330bd1a7a/remove.py -o remove.py
 
 less install.sh
