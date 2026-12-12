@@ -109,14 +109,8 @@ Die Tests können lokal ausgeführt werden. Dafür ist keine GitHub-Build- oder 
 
 ~~~bash
 sh -n install.sh
-python3 -m py_compile install.sh remove.py tests/test_installer.py
-python3 -m unittest discover -s tests -v
-~~~
-
-Hinweis: `py_compile install.sh` ist für eine Shell-Datei nicht geeignet. Für die Python-Dateien verwende stattdessen:
-
-~~~bash
 python3 -m py_compile remove.py tests/test_installer.py
+python3 -m unittest discover -s tests -v
 ~~~
 
 ## Projektdateien
