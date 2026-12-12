@@ -25,6 +25,17 @@ uninstall flask
 
 Das Installationsskript ergänzt oder aktualisiert den Installationsblock, ohne ihn bei erneutem Aufruf zu duplizieren.
 
+## Deinstallation der Kürzel
+
+Wenn du die Terminal-Kürzel selbst entfernen möchtest:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/cooglie/install/main/uninstall.sh | bash
+source ~/.zshrc
+```
+
+Der Befehl `uninstall-install` ist dafür nicht nötig: Das separate Skript entfernt ausschließlich den von diesem Projekt eingefügten Block aus `~/.zshrc` und `~/.bashrc`. Python-Pakete wie Flask bleiben installiert.
+
 ## Voraussetzung
 
 Python 3 und pip. Falls pip fehlt: `python3 -m ensurepip --upgrade`.
