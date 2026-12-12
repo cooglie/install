@@ -1,10 +1,10 @@
 # install
 
-Kleine Terminal-Kürzel für Python und pip.
+Kleine Terminal-Kürzel für Python und pip. Das Projekt ersetzt wiederholte Eingaben wie `python3 -m pip install` durch kurze Befehle.
 
 ## Installation
 
-Skript herunterladen, Syntax prüfen und erst danach ausführen:
+Skript zuerst herunterladen, Syntax prüfen und danach ausführen:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/cooglie/install/main/install.sh -o /tmp/cooglie-install.sh
@@ -12,7 +12,7 @@ sh -n /tmp/cooglie-install.sh && sh /tmp/cooglie-install.sh
 source ~/.zshrc
 ```
 
-Vor jeder Änderung an einer vorhandenen Shell-Konfiguration erstellt das Skript automatisch ein Backup.
+Das Skript richtet die Kürzel für Zsh (macOS-Standard) und – falls vorhanden – Bash ein. Vor Änderungen an vorhandenen Konfigurationsdateien wird automatisch eine Sicherungskopie mit Zeitstempel erstellt.
 
 ## Befehle
 
@@ -24,18 +24,39 @@ uninstall flask
 uninstall install
 ```
 
-- `install flask` führt `python3 -m pip install flask` aus.
-- `show flask` führt `python3 -m pip show flask` aus.
-- `run flask` führt `python3 -m flask` aus. Das `-m` musst du nicht selbst schreiben.
-- `uninstall flask` führt `python3 -m pip uninstall flask` aus.
-- `uninstall install` entfernt nur die vier Terminal-Kürzel aus `.zshrc` und `.bashrc`. Python-Pakete bleiben installiert.
+| Befehl | Wirkung |
+|---|---|
+| `install flask` | Installiert Flask mit `python3 -m pip install flask`. |
+| `show flask` | Zeigt Paketinformationen mit `python3 -m pip show flask`. |
+| `run flask` | Startet das Modul mit `python3 -m flask`. Weitere Argumente werden weitergegeben, z. B. `run flask --help`. |
+| `uninstall flask` | Entfernt Flask mit `python3 -m pip uninstall flask`. |
+| `uninstall install` | Entfernt die vier Kürzel aus der Shell-Konfiguration. Python-Pakete bleiben installiert. |
 
-Die Installation kann mehrfach ausgeführt werden: Der markierte Block wird aktualisiert statt dupliziert.
+**Wichtig:** `run` führt Python-Module über `python3 -m` aus – keine beliebigen Terminal-Befehle.
 
-## Voraussetzung
+## Aktualisieren
 
-Python 3 und pip. Falls pip fehlt: `python3 -m ensurepip --upgrade`.
+Führe den Installationsabschnitt erneut aus. Der markierte Konfigurationsblock wird ersetzt und nicht mehrfach angehängt. Vorhandene Shell-Konfigurationen werden vorher gesichert.
 
-## Hinweis
+## Deinstallation
 
-Die Kürzel verwenden bewusst die Namen `install`, `show`, `run` und `uninstall`. Dadurch können gleichnamige Shell-Befehle oder Funktionen überschrieben werden.
+`uninstall install` lädt das Deinstallationsskript aus diesem GitHub-Repository herunter und entfernt ausschließlich den markierten Kürzel-Block aus `.zshrc` und `.bashrc`. Dafür ist eine Internetverbindung erforderlich.
+
+## Voraussetzungen
+
+- Python 3
+- pip
+- macOS oder eine andere Unix-Shell mit Zsh oder Bash
+- Für Installation und Deinstallation: Internetverbindung
+
+Falls pip fehlt, kannst du versuchen:
+
+```bash
+python3 -m ensurepip --upgrade
+```
+
+## Hinweise
+
+- Die Befehle heißen bewusst `install`, `show`, `run` und `uninstall`. Gleichnamige Shell-Befehle oder Funktionen können dadurch überschrieben werden.
+- Die Kürzel verwenden das aktive `python3`. In einer aktivierten virtuellen Umgebung verwenden sie daher deren Python-Umgebung.
+- Das Skript verändert nur den eigenen, durch Markierungen begrenzten Abschnitt der Shell-Konfiguration.
