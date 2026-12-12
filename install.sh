@@ -41,7 +41,7 @@ for name in (".zshrc", ".bashrc"):
         new = before + block + after
         print(f"Aktualisiert in {path}")
     else:
-        new = old.rstrip("\\n") + ("\\n\\n" if old else "") + block + "\\n"
+        new = old.rstrip("\n") + ("\n\n" if old else "") + block + "\n"
         print(f"Installiert in {path}")
     path.write_text(new)
 PY_INSTALLER
