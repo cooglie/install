@@ -11,7 +11,27 @@ Alle Befehle beginnen bewusst mit `py`. So werden keine allgemeinen Systembefehl
 - macOS oder Linux
 - Unterstützte Shell: Zsh, Bash oder Fish
 
-## Installation
+## Schnellinstallation (ein Befehl)
+
+**macOS mit Zsh:** Diesen gesamten Befehl ins Terminal kopieren. Er lädt die benötigten Dateien herunter, installiert die Kürzel, aktiviert sie direkt in der aktuellen Sitzung und räumt anschließend die temporären Dateien auf.
+
+~~~bash
+tmp="$(mktemp -d)" && { curl -fsSL https://raw.githubusercontent.com/cooglie/install/e1b9795ac75ce53a77b0f95a7ff5491c7ed1300d/install.sh -o "$tmp/install.sh" && curl -fsSL https://raw.githubusercontent.com/cooglie/install/e1b9795ac75ce53a77b0f95a7ff5491c7ed1300d/remove.py -o "$tmp/remove.py" && (cd "$tmp" && sh install.sh) && source ~/.zshrc; result=$?; rm -rf "$tmp"; [ "$result" -eq 0 ]; }
+~~~
+
+Danach sind diese Befehle direkt verfügbar:
+
+~~~bash
+pyinstall flask
+pyshow flask
+pyrun flask --help
+pyuninstall flask
+pyremove
+~~~
+
+Der Schnellinstallationsbefehl ist für macOS mit Zsh ausgelegt. Für Bash oder Fish kannst du die ausführliche Installation weiter unten verwenden und anschließend die vom Installer ausgegebene Aktivierungszeile ausführen.
+
+## Manuelle Installation
 
 Die folgenden Schritte laden die beiden benötigten Dateien aus einem fest gepinnten Commit. Damit wird nicht versehentlich ein anderer Stand installiert, wenn sich der Hauptbranch später ändert.
 
