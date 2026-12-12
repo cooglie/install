@@ -1,43 +1,32 @@
 # install
 
-Kleine macOS-Terminalbefehle für pip.
+Kleine Terminal-Kürzel für Python und pip.
+
+## Installation
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/cooglie/install/main/install.sh | bash
 source ~/.zshrc
 ```
 
-Nach der Installation kannst du schreiben:
+## Befehle
 
 ```bash
 install flask
-install requests numpy
 show flask
-show requests
+run thonny
+run rich
+run mein_script
 ```
 
-Das entspricht:
+- `install [paket]` führt `python3 -m pip install [paket]` aus.
+- `show [paket]` führt `python3 -m pip show [paket]` aus.
+- `run [modul]` führt `python3 -m [modul]` aus. Das `-m` musst du nicht selbst schreiben.
 
-```bash
-python3 -m pip install flask
-python3 -m pip install requests numpy
-python3 -m pip show flask
-python3 -m pip show requests
-```
+Beispiel: `run thonny` startet Thonny, sofern es in der verwendeten Python-Umgebung installiert ist. Nicht jedes Python-Paket lässt sich als Modul starten.
 
-## Installation
+## Voraussetzung
 
-Im macOS-Terminal ausführen:
+Python 3 und pip. Falls pip fehlt: `python3 -m ensurepip --upgrade`.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/cooglie/install/main/install.sh | bash
-```
-
-Danach ein neues Terminal öffnen oder `source ~/.zshrc` ausführen.
-
-## Voraussetzungen
-
-- Python 3
-- pip (bei Bedarf vorher: `python3 -m ensurepip --upgrade`)
-
-Das Skript ergänzt die Shell-Konfiguration idempotent und aktualisiert auch einen bereits vorhandenen Installationsblock.
+Das Installationsskript ergänzt oder aktualisiert die Einträge in der Shell-Konfiguration, ohne sie bei erneutem Aufruf zu duplizieren.
