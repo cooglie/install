@@ -1,0 +1,25 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check shell syntax
+        run: sh -n install.sh
+      - name: Compile Python helper
+        run: python -m py_compile remove.py tests/test_installer.py
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
